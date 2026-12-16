@@ -35,4 +35,4 @@ DragonInk.project() 返回当前工程，DragonInk.load(project) 异步打开新
 
 ## 许可
 
-Copyright 2026 DragonInk contributors. 本项目原创代码与小龙插画使用 [GPL-3.0-only](LICENSE)，不提供担保。第三方组件保留各自的许可，详见 [licenses](licenses)。hanzi.js 是从 Hanzi Writer Data 提取的笔画中线，按 Arphic Public License 单独分发。icons.js 包含 Lucide 图标。psd.js 包含 ag-psd、pako 和 base64-js。请勿提交含个人信息的试卷或工程。
+Copyright 2026 DragonInk contributors. 本项目原创代码使用 [GPL-3.0-only](LICENSE)，不提供担保。龙娘底图 dragon.jpg 由项目作者提供并授权随项目公开，原图未附单独的许可文件。第三方组件保留各自的许可，详见 [licenses](licenses)。hanzi.js 是从 Hanzi Writer Data 提取的笔画中线，按 Arphic Public License 单独分发。icons.js 包含 Lucide 图标。psd.js 包含 ag-psd、pako 和 base64-js。请勿提交含个人信息的试卷或工程。
