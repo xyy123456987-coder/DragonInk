@@ -1,0 +1,8 @@
+*.pdf
+*.json
+*.mp4
+*.jpg
+*.psd
+node_modules/
+.DS_Store
+Thumbs.db

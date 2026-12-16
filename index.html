@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>龙墨画室 · Dragon Ink</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header>
+<button id="open" title="导入 PDF、图片或笔迹工程" data-i="FolderOpen">打开试卷</button>
+<button id="new" title="新建画布" data-i="FilePlus2">新建</button>
+<input type="file" multiple hidden id="file" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,.json">
+<i></i><button id="undo" title="撤销 Ctrl Z" data-i="Undo2"></button><button id="redo" title="重做 Ctrl Y" data-i="Redo2"></button>
+<div class="fill"></div>
+<button id="focus" title="切换专注模式 F" data-i="Expand">专注模式</button>
+<button id="replay" data-i="Play">笔迹回放</button>
+<button id="export" class="primary" data-i="Download">导出 <span data-i="ChevronDown"></span></button>
+<div class="menu" id="exports" hidden>
+<button hidden id="savepdf" data-save="pdf" data-i="FileImage">整卷原页与笔迹 <small>PDF</small></button>
+<button data-save="psd" data-i="Layers3">Photoshop 分层文件 <small>PSD</small></button>
+<button data-save="png" data-i="FileImage">画布图片 <small>PNG</small></button>
+<button data-save="ink" data-i="PenTool">透明笔迹 <small>PNG</small></button>
+<button data-save="json" data-i="FileJson">可回放工程 <small>JSON</small></button>
+</div>
+</header>
+<main>
+<div class="area">
+<div class="tabs" id="tabs"></div>
+<div class="zoom"><small id="resolution"></small><i></i><button id="wide">适合宽度</button><i></i><button id="minus" data-i="Minus" title="缩小"></button><button id="ratio" title="适应窗口"></button><button id="plus" data-i="Plus" title="放大"></button><i></i><button id="fit" data-i="Maximize" title="适应窗口"></button></div>
+<div id="view"><div id="sheet"><canvas id="paper"></canvas><canvas id="ink"></canvas><canvas id="pointer"></canvas></div></div>
+<div class="transport" hidden id="transport"><button id="closePlayer" data-i="X" title="结束回放"></button><button id="back" data-i="SkipBack" title="回到开头"></button><button id="play" title="播放 / 暂停 Space"></button><span id="time"></span><input aria-label="播放进度" type="range" id="scrub" min="0" max="1000" value="1000"><span id="total"></span><i></i><button id="speed" title="更改播放速度">1×</button></div>
+<button id="exit" title="退出专注 F" data-i="Minimize" hidden></button>
+</div>
+<aside><section class="toolbox"><div class="row"><b>绘图工具</b><span data-i="Sparkles"></span></div><div id="tools"></div></section>
+<section>
+<div class="row"><b id="brushTitle">画笔设置</b><button id="reset" data-i="RotateCcw" title="重置画笔"></button></div>
+<canvas id="sample" width="500" height="116"></canvas>
+<div class="row"><label for="size">粗细</label><output id="widthVal"></output></div><input type="range" min="1" max="80" id="size" value="7">
+<div class="row"><label for="opacity">不透明度</label><output id="alphaVal"></output></div><input type="range" min="5" max="100" id="opacity" value="100">
+</section>
+<section>
+<div class="row"><b>颜色</b><label class="custom"><input aria-label="自选颜色" type="color" id="pick"><span id="hex"></span></label></div>
+<div id="colors"></div>
+</section>
+<section class="layers"><div class="row"><b>图层</b><button id="clear" data-i="Trash2" title="清空手写笔迹">清空笔迹</button></div>
+<div id="list"></div></section>
+<section class="settings">
+<div class="row" id="paperRow"><b>画纸</b><select id="paperType"><option value="grid">方格纸</option><option value="lines">横线纸</option><option value="dots">点阵纸</option><option value="plain">白纸</option></select></div>
+<label class="row">小龙底纹<input type="checkbox" id="showGirl" checked></label>
+</section></aside>
+</main>
+<div id="toast" hidden></div>
+<dialog id="dialog"><form method="dialog"><div class="row"><b id="heading"></b><button value="cancel" data-i="X" formnovalidate></button></div><div id="body"></div><div class="actions"><button value="cancel" formnovalidate>取消</button><button class="primary" id="ok" value="ok">确定</button></div></form></dialog>
+<script src="icons.js"></script><script src="psd.js"></script><script src="hanzi.js"></script><script src="writing.js"></script><script src="studio.js"></script>
+<script src="pdf.reader.js"></script><script src="pdf-lib.min.js"></script><script src="book.js"></script><script src="actions.js"></script><script src="cursor.js"></script></body></html>
+
+
+
+
+
